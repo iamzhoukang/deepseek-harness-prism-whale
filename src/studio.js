@@ -65,7 +65,7 @@ function Studio({sessions,readStats,readBalance}) {
     h('div',{className:'wp-panel'},h('div',{className:'wp-tabs'},...['概览','模型','额度'].map(x=>button(x,tab===x,()=>chooseTab(x)))),
       tab==='额度'?h(Balance,{readBalance}):h(React.Fragment,null,
       h('div',{className:'wp-filters'},h('select',{'aria-label':'统计工作区',value:project,onChange:e=>chooseProject(e.target.value)},
-        h('option',{value:'*'},'全部工作区'),projects.map(p=>h('option',{key:p,value:p,title:p},p.split('/').filter(Boolean).pop()||'未指定工作区'))),
+        h('option',{value:'*'},'全部工作区'),projects.map(p=>h('option',{key:p,value:p,title:p},p.split(/[\\/]/).filter(Boolean).pop()||'未指定工作区'))),
         h('div',{className:'wp-tabs'},...[0,30,7].map(n=>button(n?n+' 天':'全部',range===n,()=>chooseRange(n))))),
       tab==='概览'?h(React.Fragment,null,h('div',{className:'wp-cards'},...metrics.map(([label,val])=>h('div',{key:label},label,h('strong',{title:String(val),className:label==='最常用模型'?'wp-model-value':undefined},data.loading?'…':val)))),
         h('div',{className:'wp-heat','aria-label':'最近 27 周消息活动'},cells)):

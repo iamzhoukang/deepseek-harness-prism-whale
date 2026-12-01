@@ -1,0 +1,36 @@
+name: Check plugin package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild and load the published package layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          node build.mjs
+          git diff --exit-code -- client.js
+          node --check client.js
+          mkdir smoke
+          npm pack --ignore-scripts --pack-destination smoke
+          cd smoke
+          echo '{"private":true,"type":"module"}' > package.json
+          npm install --ignore-scripts --offline --no-audit --no-fund ./local-dsh-prism-whale-*.tgz
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { apply } from '@local/dsh-prism-whale';
+          let projection;
+          await apply({sessionProjections:{register(value){projection=value;}}});
+          assert.equal(projection.key, 'prismStudioDaily');
+          const initial=projection.init(null, 0);
+          const row=projection.apply(initial,{type:'user/message',seq:1,time:Date.now(),data:{}});
+          assert.equal(row.rows[0][2], 1);
+          JS

@@ -2,6 +2,15 @@
 
 适用于 DeepSeek Harness 桌面版 0.2.2-rc.5 的社区主题。以 RMvdesi 的 [Obsidian Prism v1.0.8](https://github.com/RMvdesi/obsidian-prism/tree/v1.0.8) 为基准，使用原版字符水波、地平线光晕、宠物引擎与 2D 元素周期表。
 
+## 平台兼容性
+
+| 平台 | 安装与验证情况 |
+| --- | --- |
+| macOS（Apple Silicon） | 已在 DeepSeek Harness 0.2.2-rc.5 桌面端验证主题、宠物和设置。 |
+| Windows | 可在同版本桌面端使用相同的插件包，通过内置插件管理器安装。包含 Windows 工作区路径和系统字体回退。桌面端的显示、交互和重启尚待 Windows 实机验证。 |
+
+GitHub Actions 的跨平台检查覆盖前端重建、打包、从安装包加载插件后端和注册统计模块。桌面端的验证范围见上表。
+
 ## 发给 Agent 安装
 
 把下面这句话发给有权管理本机 DeepSeek Harness 的 Agent 即可。
@@ -25,6 +34,8 @@
 open -a "DeepSeek Harness"
 ```
 
+**Windows 安装**　优先把仓库链接发给桌面端的 Agent，按上方步骤使用内置插件管理器。也可在插件页面添加解压后的源码目录。
+
 **手动安装或卸载**　也可从 [v0.3.3 发布页](https://github.com/iamzhoukang/deepseek-harness-prism-whale/releases/tag/v0.3.3) 下载源码，解压后在桌面端「插件 → 添加插件」选择含 `package.json` 的文件夹。选择文件夹安装时请保留该目录。卸载或停用请使用 Harness 插件管理。
 
 ## 功能
@@ -39,4 +50,4 @@ open -a "DeepSeek Harness"
 
 本次适配不包含 Antigravity 专用模型编排、周期表的可选 3D 模式、Omni 工作台、思考翻译或自动更新。所示余额为 DeepSeek 账户余额。
 
-2026-12-01 移植。原版引擎和元素数据属于 RMvdesi 及相应上游贡献者，完整来源和许可见 NOTICE、THIRD_PARTY_NOTICES.md、LICENSE。src/periodic-2d-view.cjs 修改了宿主特定的说明文字；src/pets.css 提取自原版样式。整包按 GPL-3.0-only 交付。
+2026-12-01 移植。原版引擎和元素数据属于 RMvdesi 及相应上游贡献者，完整来源与条款见 [上游声明](NOTICE)、[第三方署名](THIRD_PARTY_NOTICES.md) 和 [GPL-3.0-only 许可证](LICENSE)。src/periodic-2d-view.cjs 修改了宿主特定的说明文字；src/pets.css 提取自原版样式。整包按 GPL-3.0-only 交付。
