@@ -7,7 +7,7 @@
 | 平台 | 安装与验证情况 |
 | --- | --- |
 | macOS（Apple Silicon） | 已在 DeepSeek Harness 0.2.2-rc.5 桌面端验证主题、宠物和设置。 |
-| Windows | 可在同版本桌面端使用相同的插件包，通过内置插件管理器安装。包含 Windows 工作区路径和系统字体回退。桌面端的显示、交互和重启尚待 Windows 实机验证。 |
+| Windows 11 Pro（10.0.26200） | 2026-12-01 用户实机验证。Harness 0.2.2-rc.5 的桌面配置成功安装并启用 v0.3.5。按 `Ctrl+R` 后，设置面板、插件列表图标、首页蓝鲸与 Studio 概览、输入框像素伙伴均正常显示。 |
 
 GitHub Actions 的跨平台检查覆盖前端重建、打包、从安装包加载插件后端和注册统计模块。桌面端的验证范围见上表。
 
@@ -19,7 +19,7 @@ GitHub Actions 的跨平台检查覆盖前端重建、打包、从安装包加�
 
 ### Agent 安装步骤
 
-适用于已初始化的 DeepSeek Harness 桌面版 **0.2.2-rc.5**，已在 macOS 上验证。首次使用请先打开一次桌面端。安装包已带构建好的前端和完整源码。
+适用于已初始化的 DeepSeek Harness 桌面版 **0.2.2-rc.5**。macOS 和 Windows 11 可使用同一发布包。首次使用请先打开一次桌面端。安装包已带构建好的前端和完整源码。
 
 1. 确认目标是桌面配置。在 Harness 内使用内置工具 `plugin_manager` 的 `list_bundles` 查找包名 `@local/dsh-prism-whale`。如果相同版本已经启用，直接验证即可。如果已有本地开发版，先告知用户现有版本和安装来源，再决定是否替换。
 2. 在该工具中调用 `install_bundle`，将下方固定版本的安装包 URL 原样作为 `target`。如果宿主提示需要批准这次插件安装，请通过宿主界面批准。此插件没有安装期构建脚本。
@@ -34,7 +34,11 @@ GitHub Actions 的跨平台检查覆盖前端重建、打包、从安装包加�
 open -a "DeepSeek Harness"
 ```
 
-**Windows 安装**　优先把仓库链接发给桌面端的 Agent，按上方步骤使用内置插件管理器。也可在插件页面添加解压后的源码目录。
+**Windows 安装与刷新**　桌面端内置的 `plugin_manager` 可直接将发布包 URL 作为 `install_bundle` 的 `target`。本次实测返回 `application: applied`，按 `Ctrl+R` 即可看到新界面。
+
+**宿主版本检查**　v0.3.5 的 `engines.dsh` 精确指定 `0.2.2-rc.5`。此次 Windows 实测中，rc.3 返回 `incompatible-version`。退出 Harness 并升级到 rc.5 后，原有桌面配置和会话保留，随后成功安装插件，全程未使用版本豁免。插件已安装后再升级宿主的行为仍待单独验证。
+
+**后续更新**　按固定发布包 URL 安装的配置指向该版本。更新插件时，请使用新版发布页提供的 URL，并在插件列表核对版本。升级 Harness 前，可先检查插件声明的宿主版本范围。
 
 **手动安装或卸载**　也可从 [v0.3.5 发布页](https://github.com/iamzhoukang/deepseek-harness-prism-whale/releases/tag/v0.3.5) 下载源码，解压后在桌面端「插件 → 添加插件」选择含 `package.json` 的文件夹。选择文件夹安装时请保留该目录。卸载或停用请使用 Harness 插件管理。
 
