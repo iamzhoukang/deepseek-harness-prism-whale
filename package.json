@@ -1,0 +1,52 @@
+{
+  "name": "@local/dsh-prism-whale",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Blue whale companion and Prism optics for DeepSeek Harness",
+  "engines": {
+    "dsh": "0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "locale",
+    "src",
+    "build.mjs",
+    "cordis.patch.yml",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamzhoukang/deepseek-harness-prism-whale.git"
+  },
+  "homepage": "https://github.com/iamzhoukang/deepseek-harness-prism-whale",
+  "bugs": {
+    "url": "https://github.com/iamzhoukang/deepseek-harness-prism-whale/issues"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: prism-blue-whale
+      name: '@local/dsh-prism-whale'
