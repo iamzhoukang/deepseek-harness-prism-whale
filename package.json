@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-prism-whale",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-only",
@@ -36,8 +36,7 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-theme",
-        "@deepseek-ai/dsh-client-ui-model-selection"
+        "@deepseek-ai/dsh-client-ui-theme"
       ]
     }
   },

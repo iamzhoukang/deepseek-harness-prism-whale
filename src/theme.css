@@ -58,7 +58,7 @@ html[data-platform='darwin'] body[data-ds-dark-theme][data-whale-tone]:not([data
 [data-whale-tone] [data-chat-flow] pre {
   border-radius: 9px; box-shadow: inset 0 0 0 1px var(--wp-edge);
 }
-[data-whale-tone] [data-chat-flow] kbd, [data-whale-tone] [data-provider-id][data-model-id] {
+[data-whale-tone] [data-chat-flow] kbd {
   border-radius: 5px; padding: .1em .35em;
   background: linear-gradient(var(--wp-specular),transparent),var(--wp-sheen);
 }
@@ -93,20 +93,6 @@ html[data-platform='darwin'] body[data-ds-dark-theme][data-whale-tone]:not([data
 }
 @media (prefers-reduced-motion: reduce) {
   [data-whale-tone] [data-composer-card], .wp-vial::before { transition: none; }
-}
-/* The host retains the actual model choices, keyboard navigation and action handlers. */
-[data-whale-tone] [role=menu][id$="-models"] [role=menuitemradio] {
-  border-radius: 8px;
-  background: linear-gradient(140deg,var(--wp-specular),transparent 65%);
-  box-shadow: inset 0 0 0 1px var(--wp-edge);
-  margin-block: 2px;
-}
-[data-whale-tone] [role=menu][id$="-models"] [role=menuitemradio][aria-checked=true] {
-  background: linear-gradient(130deg,var(--wp-sheen),transparent);
-  box-shadow: inset 2px 0 #6997f5,inset 0 0 0 1px var(--wp-edge);
-}
-[data-whale-tone] [role=menu][id$="-models"] [role=menuitemradio]:is(:focus-visible,[data-highlighted]) {
-  outline: 1px solid #739bea; outline-offset: -1px;
 }
 [data-whale-tone] [data-variant=think][data-expanded] {
   border-inline-start: 2px solid color-mix(in srgb,#70a3fa 60%,transparent);

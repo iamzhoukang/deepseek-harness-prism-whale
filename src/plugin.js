@@ -52,7 +52,6 @@ function Dock({ useProjection }) {
 return {
   inject: ['slots'],
   apply(ctx) {
-    ctx.effect(()=>{ const css=document.createElement('style'); css.textContent=tableStyle.PICKER_2D_CSS; document.head.append(css); return ()=>css.remove(); },'Prism periodic table');
     ctx.effect(() => {
       const style=document.createElement('style');
       style.dataset.whalePrism=''; style.textContent=stylesheet; document.head.append(style);
@@ -83,13 +82,6 @@ return {
           readBalance:() => balanceReader()
         })
       }, Frame));
-    });
-    ctx.inject(['modelDirectories','sessions'], scope => {
-      scope.slots.inject('conversation.input.model', () => scope.slots.register({
-        name:'conversation.input.model',id:'prism-periodic',priority:-100,inject:id => ({
-          directory:scope.modelDirectories.directoryFor(id), available:scope.sessions.subagentAddress(id) === undefined
-        })
-      }, Picker));
     });
     for (const [name, component, order] of [
       

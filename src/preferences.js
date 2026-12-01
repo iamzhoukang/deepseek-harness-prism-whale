@@ -24,7 +24,6 @@ const groups = {
   '实用模块': [
     ['home','新对话布局',{studio:'棱镜概览', host:'Harness 原生'}],
     ['roster','输入框伙伴',{'r:w1':'仅蓝鲸','r:k1,w1':'蓝鲸和紫猫',quad:'四位伙伴','quad-minis':'四位与迷你摆件',off:'关闭'}],
-    ['effort','周期表推理滑块',toggle],
     ['vial','上下文用量试管',toggle]
   ]
 };
@@ -32,7 +31,7 @@ const defaults = {
   palette:'cool', light:'cool', material:'prism', accent:'follow', corners:'soft',
   ambient:'70', aura:'subtle', homeFont:'round', codeFont:'host', ligatures:'off',
   motion:'subtle', quality:'balanced', fps:'60', ripple:'on', glow:'on',
-  home:'studio', roster:'r:k1,w1', effort:'on', vial:'on'
+  home:'studio', roster:'r:k1,w1', vial:'on'
 };
 const scenes = {
   '完整光效': {motion:'ultra',fps:'180',ripple:'on',glow:'on',ambient:'100',quality:'high'},
@@ -83,7 +82,7 @@ function Preferences(){
           'aria-pressed':prefs[key]===value,onClick:()=>savePrefs({[key]:value})},label))));
   }
   return h('details',{className:'wp-prefs',open:true},
-    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.3')),
+    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.4')),
     h('div',{className:'wp-scene'},h('span',null,'场景预设'),h('div',{className:'wp-segments'},
       Object.entries(scenes).map(([name,patch])=>h('button',{key:name,type:'button',
         'aria-pressed':Object.entries(patch).every(([k,v])=>prefs[k]===v),onClick:()=>savePrefs(patch)},name)))),
