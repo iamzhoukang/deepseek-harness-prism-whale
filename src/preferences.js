@@ -15,11 +15,11 @@ const groups = {
     ['ligatures','代码连字',{off:'关闭', on:'开启'}]
   ],
   '交互与性能': [
-    ['motion','首页动效强度',{off:'静止', subtle:'克制', standard:'标准', ultra:'完整'}],
+    ['motion','光效动效强度',{off:'静止', subtle:'克制', standard:'标准', ultra:'完整'}],
     ['quality','画布渲染精度',{eco:'节能', balanced:'均衡', high:'精细'}],
     ['fps','首页动画帧率上限',{'60':'60 FPS','120':'120 FPS','180':'180 FPS',native:'跟随屏幕'}],
     ['ripple','首页字符水波',toggle],
-    ['glow','首页地平线光晕',toggle]
+    ['glow','首页与会话底部光晕',toggle]
   ],
   '实用模块': [
     ['home','新对话布局',{studio:'棱镜概览', host:'Harness 原生'}],
@@ -82,7 +82,7 @@ function Preferences(){
           'aria-pressed':prefs[key]===value,onClick:()=>savePrefs({[key]:value})},label))));
   }
   return h('details',{className:'wp-prefs',open:true},
-    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.6')),
+    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.7')),
     h('div',{className:'wp-scene'},h('span',null,'场景预设'),h('div',{className:'wp-segments'},
       Object.entries(scenes).map(([name,patch])=>h('button',{key:name,type:'button',
         'aria-pressed':Object.entries(patch).every(([k,v])=>prefs[k]===v),onClick:()=>savePrefs(patch)},name)))),

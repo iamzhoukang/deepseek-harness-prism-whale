@@ -86,3 +86,55 @@ function mountOptics(surface, glyphCanvas, glowCanvas) {
     field?.dispose(); horizon.dispose();
   };
 }
+
+// The active transcript has an opaque sticky footer. Paint inside its own
+// stacking context so the mask still hides text scrolling below the composer.
+function mountSessionGlow(canvas) {
+  const horizon = optics.mountBrandHorizonGlow(canvas, {prefer2D:true});
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer, visible = false;
+  function repaint() {
+    clearTimeout(timer);
+    if (!visible || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+    const dark = document.body.hasAttribute('data-ds-dark-theme');
+    const still = reduce.matches || prefs.motion === 'off' || prefs.quality === 'eco';
+    const neon = dark && prefs.material === 'neon';
+    const spectrum = prefs.accent !== 'follow' ? prefs.accent :
+      neon ? 'neon' : document.body.dataset.whaleTone === 'warm' ? 'warm' : 'default';
+    const reach = dark ? {subtle:.60, balanced:.76, vivid:.92}[prefs.aura] : .65;
+    const now = performance.now();
+    horizon.draw(now, {
+      dark, still, spectrum, reach, prism:neon ? 1 : .68, speed:.78,
+      strength:.9, ambientIntensity:Number(prefs.ambient)/100
+    });
+    if (!still) timer = setTimeout(repaint, prefs.motion === 'subtle' ? 110 : 66);
+  }
+  function resize() {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (width && height) {
+      // The field is a soft glow. Bound its raster cost on large desktop monitors.
+      const scale = Math.min(1, (prefs.quality === 'high' ? 620 : 450) / width);
+      horizon.resize(Math.round(width * scale), Math.round(height * scale), 1);
+      horizon.invalidate();
+    }
+    repaint();
+  }
+  const size = new ResizeObserver(resize);
+  size.observe(canvas);
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    repaint();
+  });
+  visibility.observe(canvas);
+  const theme = new MutationObserver(resize);
+  theme.observe(document.body, {attributes:true, attributeFilter:['data-ds-dark-theme','data-whale-tone']});
+  const detach = subscribePrefs(resize);
+  reduce.addEventListener('change',resize);
+  document.addEventListener('visibilitychange',repaint);
+  return () => {
+    clearTimeout(timer); detach(); size.disconnect(); visibility.disconnect(); theme.disconnect();
+    reduce.removeEventListener('change',resize);
+    document.removeEventListener('visibilitychange',repaint);
+    horizon.dispose();
+  };
+}

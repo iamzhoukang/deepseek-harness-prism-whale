@@ -8,6 +8,11 @@ function Sea() {
   return h('div', { className: 'wp-sea', ref: surface, 'aria-hidden': true },
     h('canvas', { ref: glow, className: 'wp-glow' }), h('canvas', { ref: glyphs }));
 }
+function SessionGlow() {
+  const canvas = useRef(null);
+  useEffect(() => mountSessionGlow(canvas.current), []);
+  return h('canvas', {ref:canvas, className:'wp-session-glow', 'aria-hidden':true});
+}
 function Frame({ hero, children, sessions, readStats, readBalance }) {
   const prefs=usePrefs();
   const anchor = useRef(null);
@@ -24,8 +29,11 @@ function Frame({ hero, children, sessions, readStats, readBalance }) {
     return () => monitor.disconnect();
   }, []);
   const scopeCard = useRef(card); scopeCard.current = card;
+  const seat = card?.closest('[data-composer-seat]');
   return h(React.Fragment,null,h('span',{ref:anchor,hidden:true}),hero && (prefs.ripple==='on' || prefs.glow==='on') && h(Sea),
     hero && prefs.home==='studio' && h(Studio,{sessions,readStats,readBalance}),children,
+    !hero && seat && prefs.glow==='on' && Number(prefs.ambient)>0 &&
+      require('react-dom').createPortal(h(SessionGlow),seat),
     card && prefs.roster!=='off' && require('react-dom').createPortal(h(Perch),card));
 }
 function Perch() {

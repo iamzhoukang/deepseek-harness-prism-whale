@@ -108,3 +108,9 @@ html[data-platform='darwin'] body[data-ds-dark-theme][data-whale-tone]:not([data
   background: linear-gradient(104deg,#7daafac9,transparent 26%,transparent 60%,#b7a5e584 82%,#9ad2e87a);
   mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude;
 }
+
+.wp-session-glow {display:none}
+[data-content-phase="active"] [data-composer-seat] > .wp-session-glow {
+  display:block; position:absolute; bottom:0; left:0; width:100%;
+  height:clamp(210px,40vh,360px); z-index:-1; pointer-events:none;
+}
