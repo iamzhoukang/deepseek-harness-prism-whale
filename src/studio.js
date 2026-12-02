@@ -1,6 +1,85 @@
 // The host returns counters only. Never fetch conversation text to draw the dashboard.
 const localDay = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const compact = n => new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n);
+// Chinese reference lengths and book selection adapted from RMvdesi / Obsidian Prism v1.0.8 usage-core.js.
+const bookLengths = [
+  [7607, "《道德经》"],
+  [7778, "《黄色壁纸》"],
+  [27557, "《变形记》"],
+  [34713, "《化身博士》"],
+  [37248, "《爱丽丝漫游奇境》"],
+  [39000, "《动物农场》"],
+  [40306, "《圣诞颂歌》"],
+  [42383, "《野性的呼唤》"],
+  [42817, "《时间机器》"],
+  [51004, "《绿野仙踪》"],
+  [52163, "《黑暗之心》"],
+  [53930, "《浮士德》"],
+  [57484, "《螺丝在拧紧》"],
+  [60707, "《伊索寓言》"],
+  [63821, "《彼得·潘》"],
+  [65763, "《了不起的盖茨比》"],
+  [66670, "《君主论》"],
+  [68163, "《隐形人》"],
+  [73931, "《安徒生童话》"],
+  [80168, "《世界大战》"],
+  [89836, "《善恶的彼岸》"],
+  [96418, "《白牙》"],
+  [96973, "《沉思录》"],
+  [97886, "《弗兰肯斯坦》"],
+  [100000, "《哈利·波特与魔法石》"],
+  [106339, "《道林·格雷的画像》"],
+  [115000, "《活着》"],
+  [123000, "《霍比特人》"],
+  [132467, "《格林童话》"],
+  [136278, "《一九八四》"],
+  [138725, "《福尔摩斯冒险史》"],
+  [138958, "《格列佛游记》"],
+  [152659, "《瓦尔登湖》"],
+  [153596, "《鲁滨逊漂流记》"],
+  [154263, "《哈克贝利·费恩历险记》"],
+  [157765, "《神曲》"],
+  [159575, "《包法利夫人》"],
+  [161488, "《查拉图斯特拉如是说》"],
+  [171701, "《傲慢与偏见》"],
+  [173150, "《奥德赛》"],
+  [187333, "《双城记》"],
+  [202000, "《三体》"],
+  [213648, "《德古拉》"],
+  [252176, "《远大前程》"],
+  [256179, "《简·爱》"],
+  [279539, "《理想国》"],
+  [285009, "《罪与罚》"],
+  [304696, "《利维坦》"],
+  [306522, "《白鲸》"],
+  [307000, "《三体Ⅱ·黑暗森林》"],
+  [336000, "《三体Ⅲ·死神永生》"],
+  [481659, "《安娜·卡列尼娜》"],
+  [487590, "《卡拉马佐夫兄弟》"],
+  [574243, "《堂吉诃德》"],
+  [625000, "《魔戒》"],
+  [638009, "《三国演义》"],
+  [651128, "《基督山伯爵》"],
+  [769001, "《战争与和平》"],
+  [783200, "《西游记》"],
+  [801791, "《悲惨世界》"],
+  [903956, "《红楼梦》"],
+  [958242, "《水浒传》"],
+  [998000, "《平凡的世界》"],
+  [1409000, "《哈利·波特》全集"],
+  [1647000, "《追忆似水年华》"]
+];
+function bookComparison(tokens, pick) {
+  // Start from the same book throughout a visit, then find one that fits the selected usage.
+  for (let i = Math.floor(pick * bookLengths.length); i >= 0; i--) {
+    const [length, title] = bookLengths[i];
+    if (tokens >= length) {
+      const copies = Math.round(tokens / length).toLocaleString('zh-CN');
+      return `你的 Token 用量约相当于 ${copies} 本${title}。`;
+    }
+  }
+  return null;
+}
 function Balance({readBalance}) {
   const [result,set] = useState(undefined);
   useEffect(() => { let live=true; readBalance().then(v=>live && set(v),()=>live && set(null)); return ()=>{ live=false; }; },[readBalance]);
@@ -51,6 +130,7 @@ function Studio({sessions,readStats,readBalance}) {
   const [data,setData]=useState({entries:[],loading:true,failed:0});
   const [project,chooseProject]=useState('*'),[range,chooseRange]=useState(0),[tab,chooseTab]=useState('概览');
   const [retry,refresh]=useState(0);
+  const [bookPick]=useState(Math.random);
   useEffect(()=>{
     const stop=new AbortController();
     async function read(){
@@ -88,6 +168,7 @@ function Studio({sessions,readStats,readBalance}) {
       if(model){const m=models.get(model)||{calls:0,tokens:0};m.calls+=msg;m.tokens+=total;models.set(model,m);}
     }
   }
+  const comparison = !data.loading && measured > 0 ? bookComparison(tokens, bookPick) : null;
   const ranked=Array.from(models).sort((a,b)=>b[1].calls-a[1].calls);
   const projects=[...new Set(rows.map(r=>r.cwd||''))];
   const cells=Array.from({length:189},(_,i)=>{const date=daysAgo((26-Math.floor(i/7))*7+(6-i%7));const v=date>=cutoff ? days.get(date)||0:0;
@@ -111,6 +192,7 @@ function Studio({sessions,readStats,readBalance}) {
       tab==='概览'?h(React.Fragment,null,h('div',{className:'wp-cards'},...metrics.map(([label,val])=>h('div',{key:label},label,h('strong',{title:String(val),className:label==='最常用模型'?'wp-model-value':undefined},data.loading?'…':val)))),
         h('div',{className:'wp-heat','aria-label':'最近 27 周消息活动'},cells)):
         h(ModelUsage,{daily,ranked}),
+      comparison && h('p',{className:'wp-book'},comparison),
       h('small',null,data.failed ? data.failed+' 个会话的统计暂不可用。':'仅统计本机主会话，按消息发生日期汇总。',data.failed>0 && button('重试',false,()=>refresh(x=>x+1))))),
     h('div',{className:'wp-suggestions'},...['帮我理解这个项目的结构','解释一段代码','为当前项目设计测试'].map((s,i)=>h('button',{type:'button',key:s,onClick:e=>suggest(e,s)},h('span',null,['◈','✦','⌁'][i]),s)))));
 }

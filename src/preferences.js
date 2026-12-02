@@ -82,7 +82,7 @@ function Preferences(){
           'aria-pressed':prefs[key]===value,onClick:()=>savePrefs({[key]:value})},label))));
   }
   return h('details',{className:'wp-prefs',open:true},
-    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.7')),
+    h('summary',null,'蓝鲸棱镜',h('small',null,'0.3.8')),
     h('div',{className:'wp-scene'},h('span',null,'场景预设'),h('div',{className:'wp-segments'},
       Object.entries(scenes).map(([name,patch])=>h('button',{key:name,type:'button',
         'aria-pressed':Object.entries(patch).every(([k,v])=>prefs[k]===v),onClick:()=>savePrefs(patch)},name)))),

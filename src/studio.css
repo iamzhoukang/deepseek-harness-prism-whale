@@ -20,6 +20,7 @@
 .wp-cards .wp-model-value{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:-.005em}
 .wp-heat{display:grid;height:clamp(49px,14cqh,98px);grid-template:repeat(7,minmax(0,1fr))/repeat(27,minmax(0,1fr));grid-auto-flow:column;gap:2px;margin:9px 0}
 .wp-heat i{border-radius:2px;background:color-mix(in srgb,var(--wp-accent,#6aaaf3) calc(var(--heat)*100%),var(--wp-glass))}
+.wp-panel .wp-book{margin:6px 0;color:var(--wp-ink);line-height:18px}
 .wp-panel small{display:block;font-size:11px;line-height:16px;padding-top:8px;border-top:1px solid var(--wp-edge);color:var(--dsw-alias-label-secondary)}
 .wp-models>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
 .wp-suggestions{display:grid;margin-top:8px;gap:2px}.wp-suggestions button{display:flex;align-items:center;gap:8px;font-size:13px;line-height:19px;text-align:left;background:transparent;border:0;border-radius:6px;padding:3px 8px}.wp-suggestions button:hover{background:var(--wp-glass)}.wp-suggestions span{color:var(--wp-accent,#679cf6);width:16px;flex:none;text-align:center}
